@@ -1,0 +1,12 @@
+# ======================
+# ConfigMap: Configuración de MySQL
+# ======================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-config
+data:
+  MYSQL_DATABASE: todos
+  MYSQL_HOST: mysql
+  MYSQL_PORT: "3306"
+  MYSQL_USER: root

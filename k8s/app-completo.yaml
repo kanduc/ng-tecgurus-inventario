@@ -1,0 +1,45 @@
+# app-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: getting-started-app-deployment
+spec:
+  selector:
+    matchLabels:
+      app: getting-started-app
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: getting-started-app
+    spec:
+      containers:
+      - name: getting-started-app
+        image: katluv/getting-started-demo:1.0.0
+        ports:
+        - containerPort: 3000
+        env:
+        - name: MYSQL_HOST
+          value: "mysql-service"   # El nombre del service de mysql
+        - name: MYSQL_USER
+          value: "root"
+        - name: MYSQL_PASSWORD
+          value: "secret"
+        - name: MYSQL_DB
+          value: "todos"
+
+---
+
+# app-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: getting-started-app-service
+spec:
+  selector:
+    app: getting-started-app
+  ports:
+  - port: 8090 #Puerto del servicio al que acceden en si otros recursos internos
+    targetPort: 3000 #Puerto interno del servicio, y que debe coincidir con el containerPort
+    nodePort: 30001 #Puerto externo en cada nodo
+  type: LoadBalancer 
